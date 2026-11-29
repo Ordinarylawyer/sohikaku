@@ -18,7 +18,7 @@
 ## 入力を外に出さないために
 
 - 計算と Excel の作成は、すべてブラウザの中で行います。サーバーで動くものはありません。
-- `index.html` の CSP（Content-Security-Policy）で、外部との通信を禁止しています（`connect-src 'none'` など）。
+- `site/index.html` の CSP（Content-Security-Policy）で、外部との通信を禁止しています（`connect-src 'none'` など）。
 - 外部の CDN・フォント・アクセス解析は使いません。ブラウザの保存領域（localStorage など）・Cookie も使いません。閉じると入力は消えます。
 - サーバー側には入力を受け取る仕組み（送信フォーム・データベースなど）がなく、入力の保存も、サーバーからのデータの取得もしません。ページを開いたときにプログラム・単価マスタ・ひな形を読み込むだけです。
 - GitHub Pages で配信する場合、GitHub はセキュリティのために閲覧者の IP アドレスを記録します（[About GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) の Data collection）。入力した内容は含まれません。
@@ -51,6 +51,7 @@
 | `site/js/data/` | 単価マスタ・簡易裁判所マスタ（CSV から作る）・Excel のひな形（`tools/` で作る） |
 | `site/vendor/jszip.min.js` | JSZip 3.10.1（MIT。Word・Excel の読み書きに使う） |
 | `tests/` | テスト（`node tests/run.mjs`）。参照実装の期待値との突き合わせなど |
+| `.github/workflows/` | GitHub Actions（`site/` を GitHub Pages に公開する・PR でテストを回す） |
 | `docs/00_設計.md` | 設計 |
 
 ## 参考文献
