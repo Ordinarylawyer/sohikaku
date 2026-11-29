@@ -1,5 +1,5 @@
 // 入力を外に出さないための約束（docs/00_設計.md §2.1）を機械的に確かめる
-//   - index.html の CSP が外部との通信を禁じていること・読み込むのは自分のファイルだけであること
+//   - site/index.html の CSP が外部との通信を禁じていること・読み込むのは自分のファイルだけであること
 //   - 自前の JS が通信・保存の API を使っていないこと（同梱の JSZip は一覧で確かめた上で除く）
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +14,12 @@ ok(!/unsafe-(inline|eval)/.test(csp), 'CSP に unsafe-inline／unsafe-eval が�
 // 読み込むもの（src・<link href>）は自分のファイルだけ。<a href> は読み込みではない（ライセンス・ソースへのリンク）が、新しいタブで開き、参照元を送らないこと
 for (const m of html.matchAll(/(?:\ssrc="([^"]+)"|<link [^>]*href="([^"]+)")/g)) { const u = m[1] || m[2]; ok(!/^(https?:)?\/\//.test(u), '外部のファイルを読まない: ' + u); }
 for (const m of html.matchAll(/<a ([^>]*)>/g)) if (/href="(https?:)?\/\//.test(m[1])) ok(/target="_blank"/.test(m[1]) && /rel="[^"]*noreferrer/.test(m[1]), '外部へのリンクは新しいタブ・参照元なし: ' + m[1]);
+// SNS に URL を貼ったときのカード（OGP）。画像は自分の公開ページのもので、site/ にあること
+const meta = (k) => (html.match(new RegExp(`<meta (?:property|name)="${k}" content="([^"]*)"`)) || [])[1] || '';
+const ogBase = 'https://ordinarylawyer.github.io/sohikaku/';
+ok(meta('og:url') === ogBase, 'og:url が公開ページ');
+ok(meta('og:image').startsWith(ogBase) && fs.existsSync(path.join(site, meta('og:image').slice(ogBase.length))), 'og:image が site/ にある画像: ' + meta('og:image'));
+ok(meta('twitter:card') === 'summary_large_image', 'twitter:card が summary_large_image');
 ok(!/<script>/.test(html) && !/ on[a-z]+="/.test(html), 'インラインのスクリプトが無い');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const banned = /\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie|EventSource|new\s+Worker|\beval\s*\(|new\s+Function|https?:\/\/(?!schemas\.openxmlformats\.org|schemas\.microsoft\.com|purl\.org|www\.w3\.org)/;
