@@ -20,7 +20,12 @@ const ogBase = 'https://ordinarylawyer.github.io/sohikaku/';
 ok(meta('og:url') === ogBase, 'og:url が公開ページ');
 ok(meta('og:image').startsWith(ogBase) && fs.existsSync(path.join(site, meta('og:image').slice(ogBase.length))), 'og:image が site/ にある画像: ' + meta('og:image'));
 ok(meta('twitter:card') === 'summary_large_image', 'twitter:card が summary_large_image');
-ok(!/<script>/.test(html) && !/ on[a-z]+="/.test(html), 'インラインのスクリプトが無い');
+// インラインのスクリプトが無いこと：<script> はどれも src 付きで中身が空。大文字・属性付きも拾う。イベント属性（onclick= など）も無いこと
+const scriptOpen = [...html.matchAll(/<script\b([^>]*)>/gi)];
+const scriptElems = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script[^>]*>/gi)];
+ok(scriptOpen.length > 0 && scriptOpen.length === scriptElems.length, '<script> がすべて閉じている');
+for (const m of scriptElems) ok(/\ssrc\s*=/i.test(' ' + m[1]) && m[2].trim() === '', 'インラインのスクリプトが無い: <script' + m[1] + '>');
+ok(!/<[a-z][^>]*\son[a-z]+\s*=/i.test(html), 'イベント属性（on…=）が無い');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const banned = /\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie|EventSource|new\s+Worker|\beval\s*\(|new\s+Function|https?:\/\/(?!schemas\.openxmlformats\.org|schemas\.microsoft\.com|purl\.org|www\.w3\.org)/;
 for (const f of walk(site).filter((f) => f.endsWith('.js') && !f.includes(path.sep + 'vendor' + path.sep))) {

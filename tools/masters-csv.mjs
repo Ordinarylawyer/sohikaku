@@ -95,7 +95,7 @@ function check(m) {
   const seen = new Set();
   for (const r of m.rates) {
     const k = r.ItemCode + '|' + r.EffectiveDate;
-    if (seen.has(k)) throw new Error('単価マスタ: 「項目コード＋施行日」が重複しています（' + k.replace('|', '・') + '）');
+    if (seen.has(k)) throw new Error('単価マスタ: 「項目コード＋施行日」が重複しています（' + r.ItemCode + '・' + r.EffectiveDate + '）');
     seen.add(k);
     if (r.AbolishedDate && r.AbolishedDate <= r.EffectiveDate) throw new Error('単価マスタ: 廃止日が施行日より前です（' + r.ItemCode + '・' + r.EffectiveDate + '）');
   }
