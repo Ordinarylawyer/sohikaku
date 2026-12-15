@@ -27,9 +27,21 @@
 <body>
 <header class="top">
   <div class="brand"><img src="icon-192.png" alt="" width="32" height="32">訴訟費用額計算機</div>
-  <div class="right"><span id="mver" class="mver"></span><span id="stepname" class="stepname"></span></div>
+  <div class="right"><span id="mver" class="mver"></span><span id="stepname" class="stepname">STEP 1 ／ 10　基本情報</span></div>
 </header>
-<nav id="stepbar" class="stepbar" aria-label="STEP"></nav>
+<!-- 最初の表示から STEP バーの高さが変わらないよう、STEP 1 の状態を書いておく（スクリプトが同じ内容で描き直す） -->
+<nav id="stepbar" class="stepbar" aria-label="STEP">
+  <button type="button" class="stepitem cur" aria-current="step">1. 基本情報</button>
+  <button type="button" class="stepitem">2. 当事者</button>
+  <button type="button" class="stepitem">3. 審級・費用区分</button>
+  <button type="button" class="stepitem">4. 負担の裁判</button>
+  <button type="button" class="stepitem">5. 支配関係の確認</button>
+  <button type="button" class="stepitem">6. 費目の選択</button>
+  <button type="button" class="stepitem">7. 期日と出欠</button>
+  <button type="button" class="stepitem">8. 費用入力</button>
+  <button type="button" class="stepitem">9. 計算結果</button>
+  <button type="button" class="stepitem">10. 出力</button>
+</nav>
 <p class="privacy">入力した情報はこのブラウザの中だけで扱います。サーバーへの送信・保存も、サーバーからのデータの取得もしません（閉じると消えます）。続きをするときは STEP 10 で JSON を保存し、STEP 1 で読み込みます（詳しくは STEP 1・10 の「入力内容の扱いと、JSON による保存・復元について」）。</p>
 <main id="app" aria-live="polite"><noscript>JavaScript を有効にしてください。</noscript></main>
 <p class="license">© 2026 Ordinarylawyer ／ プログラム: <a href="https://github.com/Ordinarylawyer/sohikaku/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> ／ データ: <a href="https://github.com/Ordinarylawyer/sohikaku/blob/main/LICENSE-DATA.md" target="_blank" rel="noopener noreferrer">CC0 1.0</a> ／ 同梱: JSZip 3.10.1（<a href="vendor/jszip.LICENSE.md" target="_blank" rel="noopener noreferrer">MIT</a>） ／ <a class="repo" href="https://github.com/Ordinarylawyer/sohikaku" target="_blank" rel="noopener noreferrer">GitHub（ソース・データ・誤りの報告と改善の提案）</a></p>
@@ -45,7 +57,8 @@
   <p>計算の考え方と使い方は <a href="https://github.com/Ordinarylawyer/sohikaku" target="_blank" rel="noopener noreferrer">GitHub のリポジトリ</a>にあります。入力した情報はブラウザの外に送りません。</p>
   <p class="site-about-more">ほかのアプリ：<a href="https://ordinarylawyer.github.io/" target="_blank" rel="noopener noreferrer">民事実務の Web アプリ（一覧）</a></p>
 </section>
-<footer id="footer" class="footer"></footer>
+<!-- STEP 1 のフッター（スクリプトが同じ内容で描き直す。最初の表示から高さを変えないため） -->
+<footer id="footer" class="footer"><span></span><div class="valid" role="alert"></div><button type="button" class="btn primary next" data-fid="nav-next">次へ →</button></footer>
 <div id="toasts" class="toasts" aria-live="polite"></div>
 <script src="js/engine/core.js"></script>
 <script src="js/engine/cost.js"></script>
