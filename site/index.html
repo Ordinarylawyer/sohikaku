@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>訴訟費用額計算機</title>
+<title>訴訟費用額計算機 ― 訴訟費用額確定処分（民訴法71条）の計算</title>
 <meta name="description" content="訴訟費用額確定処分（民訴法71条）の計算。ブラウザの中だけで動き、入力した情報をどこにも送りません。">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -26,7 +26,7 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand"><img src="icon-192.png" alt="" width="32" height="32">訴訟費用額計算機</div>
+  <h1 class="brand"><img src="icon-192.png" alt="" width="32" height="32">訴訟費用額計算機</h1>
   <div class="right"><span id="mver" class="mver"></span><span id="stepname" class="stepname">STEP 1 ／ 10　基本情報</span></div>
 </header>
 <!-- 最初の表示から STEP バーの高さが変わらないよう、STEP 1 の状態を書いておく（スクリプトが同じ内容で描き直す） -->
@@ -46,9 +46,22 @@
 <main id="app" aria-live="polite"><noscript>JavaScript を有効にしてください。</noscript></main>
 <p class="license">© 2026 Ordinarylawyer ／ プログラム: <a href="https://github.com/Ordinarylawyer/sohikaku/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> ／ データ: <a href="https://github.com/Ordinarylawyer/sohikaku/blob/main/LICENSE-DATA.md" target="_blank" rel="noopener noreferrer">CC0 1.0</a> ／ 同梱: JSZip 3.10.1（<a href="vendor/jszip.LICENSE.md" target="_blank" rel="noopener noreferrer">MIT</a>） ／ <a class="repo" href="https://github.com/Ordinarylawyer/sohikaku" target="_blank" rel="noopener noreferrer">GitHub（ソース・データ・誤りの報告と改善の提案）</a></p>
 <p class="license">誤りの報告・改善の提案は、<a href="https://github.com/Ordinarylawyer/sohikaku/issues/new/choose" target="_blank" rel="noopener noreferrer">GitHub の Issue</a> へお寄せください（各画面の「この画面について」の末尾からも開けます）。事件の当事者名・住所・事件番号など、個別の事件を特定できる情報は書かないでください。</p>
-<section class="site-about" aria-labelledby="site-about-h">
+<section class="site-about" aria-labelledby="site-about-h" itemscope itemtype="https://schema.org/WebApplication">
+  <meta itemprop="name" content="訴訟費用額計算機">
+  <meta itemprop="url" content="https://ordinarylawyer.github.io/sohikaku/">
+  <meta itemprop="applicationCategory" content="BusinessApplication">
+  <meta itemprop="operatingSystem" content="All">
+  <meta itemprop="inLanguage" content="ja">
+  <meta itemprop="isAccessibleForFree" content="true">
+  <span itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="JPY"></span>
+  <nav aria-label="パンくずリスト">
+    <ol class="site-crumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="https://ordinarylawyer.github.io/" target="_blank" rel="noopener noreferrer"><span itemprop="name">民事実務の Web アプリ</span></a><meta itemprop="position" content="1"></li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">訴訟費用額計算機</span><meta itemprop="item" content="https://ordinarylawyer.github.io/sohikaku/"><meta itemprop="position" content="2"></li>
+    </ol>
+  </nav>
   <h2 id="site-about-h">このアプリについて</h2>
-  <p>訴訟費用額確定処分（民訴法71条）の計算をする Web アプリです。</p>
+  <p itemprop="description">訴訟費用額確定処分（民訴法71条）の計算をする Web アプリです。</p>
   <ul>
     <li>書記官は、処分書（Word）と別紙計算書（Excel）を作れます。</li>
     <li>申立人・代理人は、訴訟費用額確定処分申立書（Word）と費用計算書（Excel）を作れ、処分の見込み（主文案）も確かめられます。</li>
